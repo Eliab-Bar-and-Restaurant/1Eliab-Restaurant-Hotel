@@ -1,254 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OLIVO — Seasonal Kitchen &amp; Wine Bar</title>
-  <meta name="description" content="OLIVO serves seasonal, market-driven cuisine in a warm, candlelit setting. Reservations open for dinner service." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/base.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>Eliab Restaurant Hotel | Order Online</title>
+<style>
+:root{--bg:#17130f;--panel:#211b16;--cream:#f7f0e5;--muted:#b9aa98;--gold:#d9a441;--red:#a93e2d;--line:#3b3027}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#17130fee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:1px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--gold)}.cartbtn,.btn{border:0;background:var(--gold);color:#1a140d;padding:12px 18px;border-radius:4px;font-weight:bold;cursor:pointer}.cartbtn b{background:#21170b;color:white;border-radius:20px;padding:2px 7px;margin-left:5px}
+.hero{min-height:540px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:65px 0}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font:clamp(42px,6vw,70px)/1.05 Georgia,serif;margin:18px 0}.hero h1 em{color:var(--gold);font-weight:normal}.hero p{color:var(--muted);line-height:1.8;max-width:500px}.heroactions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--cream)}.heroimg{height:420px;border-radius:8px;background:linear-gradient(0deg,#17130f55,#17130f00),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:18px 18px 0 #302319}
+section{padding:65px 0}.sectionhead{text-align:center;margin-bottom:32px}.sectionhead h2{font:40px Georgia,serif;margin:10px 0}.sectionhead p{color:var(--muted)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:25px;background:var(--panel);border:1px solid var(--line);text-align:center;border-radius:6px}.feature strong{display:block;color:var(--gold);font:24px Georgia,serif;margin-bottom:8px}.feature p{color:var(--muted);font-size:14px;line-height:1.6}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:transparent;color:var(--cream);padding:9px 16px;border-radius:30px;cursor:pointer}.filter.active,.filter:hover{background:var(--gold);color:#1a140d;border-color:var(--gold)}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.item{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.item img{width:100%;height:190px;object-fit:cover;display:block}.itembody{padding:17px}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:start}.item h3{font:22px Georgia,serif;margin:0 0 8px}.price{color:var(--gold);font-weight:bold;white-space:nowrap}.item p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}.add{width:100%;padding:11px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;border-radius:4px;font-weight:bold}.add:hover{background:var(--gold);color:#1a140d}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.aboutimg{height:340px;object-fit:cover;width:100%;border-radius:7px}.about h2{font:40px Georgia,serif}.about p{color:var(--muted);line-height:1.8}
+.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contactbox{background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:7px}.contactbox p{color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#1d1813;padding:22px;overflow:auto;border-left:1px solid var(--line)}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:28px;cursor:pointer}.cartrow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.cartrow small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;gap:8px;align-items:center}.qty button{background:#382a1d;color:white;border:0;border-radius:4px;padding:5px 9px;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;padding:18px 0}.checkout label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}.checkout input,.checkout textarea,.checkout select{width:100%;padding:12px;border:1px solid var(--line);background:#120f0c;color:white;border-radius:4px}.checkout textarea{min-height:70px;resize:vertical}.checkout .btn{width:100%;margin-top:15px}.notice{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0}.heroimg{height:270px;grid-row:1}.features,.menu{grid-template-columns:1fr 1fr}.about,.contactgrid{grid-template-columns:1fr}.aboutimg{height:250px}}
+@media(max-width:480px){.features,.menu{grid-template-columns:1fr}.hero h1{font-size:46px}.sectionhead h2,.about h2{font-size:33px}}
+</style>
 </head>
 <body>
-
-  <!-- RESERVATION BAR -->
-  <div class="reservation-bar">
-    <div class="container">
-      <span class="live">◆ OPEN TONIGHT</span>
-      <span>Dinner 18:00–22:00 · Reservations recommended</span>
-      <a href="contact.html">Reserve a Table →</a>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header class="sitehead">
-    <div class="container">
-      <a href="index.html" class="mark"><span class="glyph">O</span>OLIVO</a>
-      <nav id="mainnav">
-        <a href="index.html" class="active">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="about.html">Our Story</a>
-        <a href="contact.html">Reservations</a>
-      </nav>
-      <a href="contact.html" class="cta">Reserve a Table</a>
-      <button class="burger" id="burger" aria-label="Menu">☰</button>
-    </div>
-  </header>
-
-  <!-- HERO — TASTING MENU OPENING -->
-  <section class="hero-tasting">
-    <div class="bg" style="background-image:url('assets/img/slider-1.jpg')"></div>
-    <div class="container">
-      <div class="content">
-        <span class="course-number">First Course — Amuse-Bouche</span>
-        <h1>Seasonal kitchen, <em>warm&nbsp;table</em></h1>
-        <p class="lead">Market-driven cuisine served in a candlelit dining room. Every dish tells the story of where it came from — the farmer, the season, the soil.</p>
-        <div class="hero-actions">
-          <a href="menu.html" class="btn-primary">View Menu →</a>
-          <a href="contact.html" class="btn-ghost">Reserve Tonight</a>
-        </div>
-        <div class="spec-box reveal">
-          <span class="spec-label">Tonight's Service</span><br />
-          Seatings: 18:00 · 18:30 · 19:00 · 19:30 · 20:00 · 20:30<br />
-          Tasting Menu: 7 courses · €85 pp · Wine pairing +€45<br />
-          À la carte available at the bar
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COURSE STRIP -->
-  <div class="course-strip">
-    <div class="container">
-      <div class="item"><span>Amuse</span> Tonight's Selection</div>
-      <div class="item"><span>Entrée</span> Market Vegetables</div>
-      <div class="item"><span>Poison</span> Line-Caught Fish</div>
-      <div class="item"><span>Viande</span> Heritage Meats</div>
-      <div class="item"><span>Fromage</span> Artisan Cheeses</div>
-      <div class="item"><span>Dessert</span> Seasonal Sweet</div>
-      <div class="item"><span>Mignardises</span> Petits Fours</div>
-    </div>
-  </div>
-
-  <!-- READOUTS -->
-  <section class="readouts">
-    <div class="container">
-      <div class="cell reveal"><span class="per" data-count="12">0</span><span class="label">Years serving</span></div>
-      <div class="cell reveal d1"><span class="per" data-count="7">0</span><span class="label">Course tasting</span></div>
-      <div class="cell reveal d2"><span class="per" data-count="40">0</span><span class="label">Wine labels</span></div>
-      <div class="cell reveal d3"><span class="per" data-count="4">0</span><span class="label">Seats at the bar</span></div>
-    </div>
-  </section>
-
-  <!-- SIGNATURE DISHES -->
-  <section class="section">
-    <div class="container">
-      <span class="kicker">Tonight's Highlights</span>
-      <h2>From the&nbsp;kitchen</h2>
-      <div class="menu-grid">
-        <div class="menu-card reveal">
-          <div class="frame"><img src="assets/img/menu-1.jpg" alt="Amuse-bouche" /></div>
-          <h3>Amuse-Bouche</h3>
-          <div class="price">Included</div>
-          <p>Chilled cucumber velouté with dill oil and smoked trout roe. A bright opening to tonight's journey.</p>
-        </div>
-        <div class="menu-card reveal d1">
-          <div class="frame"><img src="assets/img/menu-2.jpg" alt="Heritage beetroot" /></div>
-          <h3>Heritage Beetroot</h3>
-          <div class="price">€18</div>
-          <p>Roasted candy-stripe beetroot, goat cheese mousse, walnut crumble, aged balsamic. Vegetarian.</p>
-        </div>
-        <div class="menu-card reveal d2">
-          <div class="frame"><img src="assets/img/menu-3.jpg" alt="Line-caught sea bass" /></div>
-          <h3>Line-Caught Sea Bass</h3>
-          <div class="price">€32</div>
-          <p>Pan-seared sea bass, fennel purée, citrus gremolata, charred leek. Sustainably sourced from the North Sea.</p>
-        </div>
-        <div class="menu-card reveal">
-          <div class="frame"><img src="assets/img/menu-4.jpg" alt="Heritage pork loin" /></div>
-          <h3>Heritage Pork Loin</h3>
-          <div class="price">€34</div>
-          <p>Slow-roasted pork loin, apple cider jus, roasted root vegetables, thyme gremolata. From Fernhill Farm.</p>
-        </div>
-        <div class="menu-card reveal d1">
-          <div class="frame"><img src="assets/img/menu-5.jpg" alt="Artisan cheese board" /></div>
-          <h3>Artisan Cheese Board</h3>
-          <div class="price">€16</div>
-          <p>Selection of 5 artisan cheeses, house chutney, sourdough crackers, honeycomb. Rotating selection.</p>
-        </div>
-        <div class="menu-card reveal d2">
-          <div class="frame"><img src="assets/img/menu-6.jpg" alt="Chocolate fondant" /></div>
-          <h3>Chocolate Fondant</h3>
-          <div class="price">€14</div>
-          <p>Valrhona dark chocolate fondant, salted caramel ice cream, cocoa nib tuile. 12-minute bake.</p>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:2rem">
-        <a href="menu.html" class="link">View full menu →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHEF STORY -->
-  <section class="section section--wash">
-    <div class="container">
-      <div class="feature">
-        <div class="frame reveal"><img src="assets/img/about-us.jpg" alt="Chef at work" /></div>
-        <div>
-          <span class="kicker">The Chef</span>
-          <h2>Cooking is&nbsp;listening</h2>
-          <p>Chef Marco Bellini learned to cook in his grandmother's kitchen in Emilia-Romagna — not from textbooks, but from seasons. Every morning starts at the market, not the whiteboard.</p>
-          <p>"I don't design menus. I listen to what the land is offering this week, and I build the meal around that. The best dish is the one that couldn't have existed last week."</p>
-          <p>After 8 years in Michelin-starred kitchens across Europe, Marco opened OLIVO with a simple idea: cook what's honest, serve it warmly, and let the ingredients speak.</p>
-          <a href="about.html" class="link">Read our story →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DINING GALLERY -->
-  <section class="section">
-    <div class="container">
-      <span class="kicker">The Space</span>
-      <h2>Inside&nbsp;OLIVO</h2>
-      <div class="gallery-mosaic">
-        <div class="item wide reveal"><img src="assets/img/slider-1.jpg" alt="Dining room" /></div>
-        <div class="item tall reveal d1"><img src="assets/img/slider-2.jpg" alt="Bar area" /></div>
-        <div class="item reveal d2"><img src="assets/img/menu-7.jpg" alt="Plating" /></div>
-        <div class="item reveal d3"><img src="assets/img/menu-8.jpg" alt="Wine service" /></div>
-        <div class="item wide reveal"><img src="assets/img/slider-3.jpg" alt="Private dining" /></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section section--wash">
-    <div class="container">
-      <span class="kicker">Guest Book</span>
-      <h2>What they&nbsp;say</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial reveal">
-          <div class="stars">★★★★★</div>
-          <p>"The tasting menu was a journey — each course built on the last. The beetroot dish alone was worth the visit. We'll be back monthly."</p>
-          <span class="author">— Sarah M., regular guest</span>
-        </div>
-        <div class="testimonial reveal d1">
-          <div class="stars">★★★★★</div>
-          <p>"Finally, a restaurant where the wine list is as thoughtful as the food. The sommelier paired every course perfectly — and didn't push the expensive bottles."</p>
-          <span class="author">— James T., wine enthusiast</span>
-        </div>
-        <div class="testimonial reveal d2">
-          <div class="stars">★★★★★</div>
-          <p>"We celebrated our anniversary here. Marco came to the table, explained every dish, and made us feel like family. The chocolate fondant was extraordinary."</p>
-          <span class="author">— Elena & David K.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOURS -->
-  <div class="hours-strip">
-    <div class="container">
-      <div><div class="day">Mon – Tue</div><div class="time">Closed</div></div>
-      <div><div class="day">Wed – Thu</div><div class="time">18:00 – 22:00</div></div>
-      <div><div class="day">Fri – Sat</div><div class="time">18:00 – 23:00</div></div>
-      <div><div class="day">Sunday</div><div class="time">12:00 – 16:00</div></div>
-    </div>
-  </div>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="container">
-      <div>
-        <span class="kicker">Your Table Awaits</span>
-        <h2>Reserve&nbsp;tonight</h2>
-        <p>7-course tasting menu, à la carte, or just a glass at the bar. We'll save you a seat.</p>
-      </div>
-      <div class="actions">
-        <a href="contact.html" class="btn-primary">Reserve a Table →</a>
-        <a href="menu.html" class="btn-ghost">View Menu</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand">OLIVO</div>
-          <p>Seasonal kitchen & wine bar. Market-driven cuisine in a candlelit setting.</p>
-        </div>
-        <div>
-          <h4>Dining</h4>
-          <a href="menu.html">Tasting Menu</a><br />
-          <a href="menu.html">À la Carte</a><br />
-          <a href="menu.html">Wine List</a><br />
-          <a href="contact.html">Private Events</a>
-        </div>
-        <div>
-          <h4>Restaurant</h4>
-          <a href="about.html">Our Story</a><br />
-          <a href="about.html">The Chef</a><br />
-          <a href="about.html">The Team</a><br />
-          <a href="contact.html">Gift Vouchers</a>
-        </div>
-        <div>
-          <h4>Visit Us</h4>
-          <p>23 Olive Lane<br />London EC2R 8AH</p>
-          <a href="tel:+442071234567">+44 20 7123 4567</a><br />
-          <a href="mailto:hello@olivo.kitchen">hello@olivo.kitchen</a>
-        </div>
-      </div>
-      <div class="base">
-        <span>© <span data-year></span> OLIVO Kitchen</span>
-        <span>Cooked with care</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
+<header><div class="wrap nav">
+<a class="brand" href="#">ELIAB <span>RESTAURANT &amp; HOTEL</span></a>
+<nav class="navlinks"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">Your Order <b id="cartCount">0</b></button>
+</div></header>
+<main>
+<div class="wrap hero" id="home">
+<div><div class="eyebrow">Fresh food · Warm welcome</div><h1>Good food.<br><em>Good mood.</em></h1><p>Freshly prepared meals, delicious flavours and friendly service. Explore our menu and order your favourites for pickup or delivery.</p><div class="heroactions"><a class="btn" href="#menu">Explore Menu</a><button class="btn secondary" onclick="openCart()">Order Now</button></div></div>
+<div class="heroimg" role="img" aria-label="Restaurant dining interior"></div>
+</div>
+<section><div class="wrap features">
+<div class="feature"><strong>Fresh Ingredients</strong><p>We prepare every meal with carefully selected ingredients.</p></div>
+<div class="feature"><strong>Made With Care</strong><p>Delicious meals cooked fresh when you order.</p></div>
+<div class="feature"><strong>Easy Ordering</strong><p>Add your favourites to your cart and send your order directly.</p></div>
+</div></section>
+<section id="menu"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Our selection</div><h2>Popular Menu</h2><p>Choose your favourites and add them to your order.</p></div>
+<div class="filters"><button class="filter active" onclick="filterMenu('All',this)">All</button><button class="filter" onclick="filterMenu('Main',this)">Main Dishes</button><button class="filter" onclick="filterMenu('Pizza',this)">Pizza</button><button class="filter" onclick="filterMenu('Drinks',this)">Drinks</button><button class="filter" onclick="filterMenu('Dessert',this)">Desserts</button></div>
+<div class="menu" id="menuGrid"></div>
+</div></section>
+<section id="about"><div class="wrap about">
+<img class="aboutimg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Restaurant food on a table">
+<div><div class="eyebrow">Our story</div><h2>Made for sharing.</h2><p>Welcome to Eliab Restaurant Hotel. We believe great food brings people together. Whether you are joining us for a quick lunch, a family dinner or a special occasion, we look forward to serving you.</p><a class="btn" href="#menu">See Our Menu</a></div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Get in touch</div><h2>Visit or Contact Us</h2></div><div class="contactgrid">
+<div class="contactbox"><h3>Restaurant Information</h3><p><b>Address:</b> Add your restaurant address here<br><b>Phone:</b> Add your phone number here<br><b>Opening hours:</b> Mon–Sun · 9:00 AM – 10:00 PM</p></div>
+<div class="contactbox"><h3>Ready to order?</h3><p>Choose dishes from our menu, add them to your cart and send your order through WhatsApp.</p><button class="btn" onclick="openCart()">Start an Order</button></div>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Eliab Restaurant Hotel. All rights reserved.</span><span>Fresh food · Good mood</span></div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+<div class="drawerhead"><h2>Your Order</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">ETB 0</span></div>
+<form class="checkout" onsubmit="sendOrder(event)">
+<h3>Delivery details</h3>
+<label for="customerName">Your name *</label><input id="customerName" required placeholder="Full name">
+<label for="customerPhone">Phone number *</label><input id="customerPhone" required type="tel" placeholder="09...">
+<label for="orderType">Order type</label><select id="orderType"><option>Delivery</option><option>Pickup</option><option>Dine-in</option></select>
+<label for="customerAddress">Delivery address / table number</label><textarea id="customerAddress" placeholder="Enter your address or table number"></textarea>
+<label for="orderNote">Extra note</label><textarea id="orderNote" placeholder="Any special request?"></textarea>
+<button class="btn" type="submit">Send Order on WhatsApp</button>
+<p class="notice">Before publishing, replace the WhatsApp number in the code with your restaurant's number. This demo sends the order details to WhatsApp; it does not process online payments.</p>
+</form>
+</aside></div>
+<script>
+const WHATSAPP_NUMBER = "2519XXXXXXXX"; // Replace with your WhatsApp number, country code included, no + sign.
+const products = [
+{id:1,name:"Grilled Chicken",category:"Main",price:650,desc:"Juicy grilled chicken served with fresh sides.",img:"https://images.unsplash.com/photo-153 chicken?auto=format&fit=crop&w=900&q=80".replace("153 chicken","1532634896-26909d0d4b1b")},
+{id:2,name:"Beef Burger",category:"Main",price:480,desc:"Classic burger with fresh vegetables and sauce.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"},
+{id:3,name:"Margherita Pizza",category:"Pizza",price:720,desc:"Tomato, mozzarella and fragrant basil.",img:"https://images.unsplash.com/photo-157 pizza?auto=format&fit=crop&w=900&q=80".replace("157 pizza","1574071318508-1cdbab80d002")},
+{id:4,name:"Pepperoni Pizza",category:"Pizza",price:850,desc:"Golden crust topped with cheese and pepperoni.",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80"},
+{id:5,name:"Fresh Juice",category:"Drinks",price:180,desc:"Freshly squeezed seasonal fruit juice.",img:"https://images.unsplash.com/photo- juice?auto=format&fit=crop&w=900&q=80".replace(" juice","photo-1600271886742-f049cd451bba")},
+{id:6,name:"Coffee",category:"Drinks",price:100,desc:"Freshly brewed aromatic coffee.",img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"},
+{id:7,name:"Chocolate Cake",category:"Dessert",price:250,desc:"Rich chocolate cake for a sweet finish.",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"},
+{id:8,name:"Ice Cream",category:"Dessert",price:200,desc:"Creamy ice cream served chilled.",img:"https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=900&q=80"}
+];
+let cart=[];
+function renderMenu(category="All"){const grid=document.getElementById("menuGrid");grid.innerHTML=products.filter(p=>category==="All"||p.category===category).map(p=>`<article class="item"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="itembody"><div class="itemtop"><h3>${p.name}</h3><span class="price">ETB ${p.price}</span></div><p>${p.desc}</p><button class="add" onclick="addToCart(${p.id})">+ Add to Order</button></div></article>`).join("")}
+function filterMenu(c,btn){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderMenu(c)}
+function addToCart(id){const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1});updateCart()}
+function changeQty(id,delta){const x=cart.find(p=>p.id===id);if(!x)return;x.qty+=delta;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartrow"><div><b>${p.name}</b><small>ETB ${p.price} each</small></div><div class="qty"><button type="button" onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button type="button" onclick="changeQty(${p.id},1)">+</button></div></div>`}).join(""):"<p>Your cart is empty. Add a dish from the menu.</p>";document.getElementById("cartTotal").textContent="ETB "+cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0)}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");document.body.style.overflow="hidden";updateCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show");document.body.style.overflow=""}
+function sendOrder(e){e.preventDefault();if(!cart.length){alert("Please add at least one item.");return}if(WHATSAPP_NUMBER.includes("X")){alert("Please add your WhatsApp number in the code first: WHATSAPP_NUMBER.");return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),type=document.getElementById("orderType").value,address=document.getElementById("customerAddress").value.trim(),note=document.getElementById("orderNote").value.trim();const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `${p.name} x ${x.qty} = ETB ${p.price*x.qty}`});const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);const msg=`NEW RESTAURANT ORDER\nName: ${name}\nPhone: ${phone}\nOrder type: ${type}\nAddress/Table: ${address||"Not provided"}\n\n${lines.join("\n")}\n\nTOTAL: ETB ${total}\nNote: ${note||"None"}`;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+document.getElementById("year").textContent=new Date().getFullYear();renderMenu();updateCart();
+</script>
 </body>
 </html>
