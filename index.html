@@ -91,17 +91,38 @@ function showAuthTab(tab){const login=tab==="login";$("loginForm").classList.tog
 function showProfileTab(tab){const profile=tab==="profile";$("profileForm").classList.toggle("hidden",!profile);$("passwordForm").classList.toggle("hidden",profile);$("profileTab").classList.toggle("active",profile);$("passwordTab").classList.toggle("active",!profile);$("profileTab").classList.toggle("secondary",!profile);$("passwordTab").classList.toggle("secondary",profile)}
 function openProfile(){if(!currentUser){openAuth();return} $("profileName").value=currentUser.name||"";$("profileEmail").value=currentUser.email||"";$("profilePhone").value=currentUser.phone||"";showProfileTab("profile");$("profileModal").classList.add("show")}
 function setUser(user){currentUser=user;$("guestActions").classList.toggle("hidden",!!user);$("userActions").classList.toggle("hidden",!user);$("navUser").textContent=user?user.name:"";if(user){$("guestName").value=user.name||"";$("guestPhone").value=user.phone||"";$("guestEmail").value=user.email||""}}
-function logout(){currentUser=null;localStorage.removeItem(SESSION_KEY);setUser(null);toast("You have logged out.")}
-const ACCOUNT_KEY='eliab_guest_accounts_v1', SESSION_KEY='eliab_guest_session_v1';
+const ACCOUNT_KEY='eliab_guest_accounts_v1', SESSION_KEY='eliab_guest_session_v1', LOGOUT_REQUIRED_KEY='eliab_logout_requires_login_v1';
+function logout(){
+  currentUser=null;
+  localStorage.removeItem(SESSION_KEY);
+  localStorage.setItem(LOGOUT_REQUIRED_KEY,'1');
+  setUser(null);
+  closeModal('profileModal');
+  $('loginForm').reset();
+  $('loginPassword').value='';
+  openAuth('login');
+  toast("You have logged out. Please log in again to use your account.");
+}
 function readAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'[]')}catch(_){return []}}
 function saveAccounts(a){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a))}
 async function passwordHash(password,salt){const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function saveSession(user){currentUser={name:user.name,email:user.email,phone:user.phone||''};localStorage.setItem(SESSION_KEY,user.email);setUser(currentUser)}
+function saveSession(user){currentUser={name:user.name,email:user.email,phone:user.phone||''};localStorage.setItem(SESSION_KEY,user.email);localStorage.removeItem(LOGOUT_REQUIRED_KEY);setUser(currentUser)}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{const email=$('loginEmail').value.trim().toLowerCase(),user=readAccounts().find(x=>x.email===email);if(!user||user.passwordHash!==await passwordHash($('loginPassword').value,user.salt))throw new Error('Email or password is incorrect.');saveSession(user);$('loginForm').reset();closeModal('authModal');toast('Login successful')}catch(err){toast(err.message||'Login failed')}});
 $('signupForm').addEventListener('submit',async e=>{e.preventDefault();try{const accounts=readAccounts(),email=$('signupEmail').value.trim().toLowerCase();if(accounts.some(x=>x.email===email))throw new Error('This email already has an account.');const user={name:$('signupName').value.trim(),email,phone:$('signupPhone').value.trim(),salt:Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join(''),passwordHash:''};user.passwordHash=await passwordHash($('signupPassword').value,user.salt);accounts.push(user);saveAccounts(accounts);saveSession(user);$('signupForm').reset();closeModal('authModal');toast('Account created successfully')}catch(err){toast(err.message||'Could not create account')}});
 $('profileForm').addEventListener('submit',e=>{e.preventDefault();if(!currentUser){toast('Please log in first.');return}const accounts=readAccounts(),oldEmail=currentUser.email,email=$('profileEmail').value.trim().toLowerCase();if(accounts.some(x=>x.email===email&&x.email!==oldEmail)){toast('This email is already used by another account.');return}const u=accounts.find(x=>x.email===oldEmail);if(!u){toast('Account not found on this device.');return}u.name=$('profileName').value.trim();u.email=email;u.phone=$('profilePhone').value.trim();saveAccounts(accounts);saveSession(u);closeModal('profileModal');toast('Profile updated')});
-$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('currentPassword').value||$('newPassword').value!==$('confirmPassword').value){toast('Check your current password and confirmation.');return}if($('newPassword').value.length<8){toast('New password must be at least 8 characters.');return}const accounts=readAccounts(),u=accounts.find(x=>x.email===currentUser?.email);if(!u||u.passwordHash!==await passwordHash($('currentPassword').value,u.salt)){toast('Current password is incorrect.');return}u.salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');u.passwordHash=await passwordHash($('newPassword').value,u.salt);saveAccounts(accounts);$('passwordForm').reset();toast('Password changed successfully')});
-function restoreSession(){const email=localStorage.getItem(SESSION_KEY);if(!email)return;const u=readAccounts().find(x=>x.email===email);if(u)setUser(u);else localStorage.removeItem(SESSION_KEY)}
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser){toast('Please log in first.');openAuth('login');return}if(!$('currentPassword').value||$('newPassword').value!==$('confirmPassword').value){toast('Check your current password and confirmation.');return}if($('newPassword').value.length<8){toast('New password must be at least 8 characters.');return}const accounts=readAccounts(),u=accounts.find(x=>x.email===currentUser?.email);if(!u||u.passwordHash!==await passwordHash($('currentPassword').value,u.salt)){toast('Current password is incorrect.');return}u.salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');u.passwordHash=await passwordHash($('newPassword').value,u.salt);saveAccounts(accounts);$('passwordForm').reset();toast('Password changed successfully')});
+function restoreSession(){
+  const email=localStorage.getItem(SESSION_KEY);
+  if(email && localStorage.getItem(LOGOUT_REQUIRED_KEY)!=='1'){
+    const u=readAccounts().find(x=>x.email===email);
+    if(u){setUser(u);return}
+    localStorage.removeItem(SESSION_KEY);
+  }
+  setUser(null);
+  if(localStorage.getItem(LOGOUT_REQUIRED_KEY)==='1'){
+    window.addEventListener('load',()=>openAuth('login'),{once:true});
+  }
+}
 restoreSession();
 function applyLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-am]").forEach(el=>{el.textContent=el.dataset[lang]});localStorage.setItem("eliab_language",lang)}
 $("language").addEventListener("change",e=>{language=e.target.value;applyLanguage(language)});
