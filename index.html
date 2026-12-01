@@ -50,9 +50,9 @@
 </main>
 <footer class="footer"><div class="wrap footergrid"><div><div class="brand">ELIAB <span>RESTAURANT HOTEL</span></div><p>Comfort, dining and warm hospitality.</p><small>© <span id="year"></span> Eliab Restaurant Hotel. All rights reserved.</small></div><div><strong>Explore</strong><a href="#rooms">Rooms</a><a href="#restaurant">Restaurant</a><a href="#booking">Reservations</a></div><div><strong>Information</strong><a href="#policies">Policies</a><a href="#contact">Contact</a><a href="#" onclick="openAuth('login');return false">Guest Login</a></div></div></footer>
 
-<!-- Account interface. Secure authentication will be connected to the Cloudflare Worker in the next setup stage. -->
+<!-- Guest account interface: real secure accounts require a separate authentication backend. -->
 <div class="modal" id="authModal"><div class="modalbox"><div class="modalhead"><h2 id="authTitle">Guest Login</h2><button class="xbtn" onclick="closeModal('authModal')">✕</button></div><div class="tabs"><button id="loginTab" class="active" onclick="showAuthTab('login')">Login</button><button id="signupTab" class="secondary" onclick="showAuthTab('signup')">Create account</button></div>
-<form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><p class="adminhint">Secure sign-in will be enabled after connecting the Cloudflare authentication service.</p><button style="width:100%;margin-top:12px" type="submit">Login</button></form>
+<form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><p class="adminhint">Guest login is not active yet. You can submit room bookings and food orders directly through WhatsApp without creating an account.</p><button style="width:100%;margin-top:12px" type="submit">Login</button></form>
 <form id="signupForm" class="hidden"><div class="field"><label>Full name</label><input id="signupName" required></div><div class="field" style="margin-top:12px"><label>Email</label><input id="signupEmail" type="email" required></div><div class="field" style="margin-top:12px"><label>Password</label><input id="signupPassword" type="password" minlength="8" required></div><div class="field" style="margin-top:12px"><label>Phone</label><input id="signupPhone" type="tel"></div><button style="width:100%;margin-top:14px" type="submit">Create account</button></form></div></div>
 <div class="modal" id="profileModal"><div class="modalbox"><div class="modalhead"><h2>My Profile</h2><button class="xbtn" onclick="closeModal('profileModal')">✕</button></div><div class="tabs"><button class="active" id="profileTab" onclick="showProfileTab('profile')">Edit profile</button><button class="secondary" id="passwordTab" onclick="showProfileTab('password')">Change password</button></div>
 <form id="profileForm"><div class="field"><label>Full name</label><input id="profileName" required></div><div class="field" style="margin-top:12px"><label>Email</label><input id="profileEmail" type="email" required></div><div class="field" style="margin-top:12px"><label>Phone</label><input id="profilePhone" type="tel"></div><button style="width:100%;margin-top:14px">Save profile</button></form>
@@ -60,12 +60,12 @@
 </div></div>
 <div class="toast" id="toast"></div>
 <script>
-// HOTEL SETTINGS — replace these values before publishing.
+// HOTEL SETTINGS — Hotel contact settings.
 const HOTEL = {
-  whatsapp: "2519XXXXXXXX", // Replace with the hotel's WhatsApp number, digits only.
+  whatsapp: "251927487505", // Hotel WhatsApp number, country code included.
   address: "Add the hotel's full address",
   email: "Add the hotel's email address",
-  apiBase: "" // Cloudflare Worker API URL will be added in the next setup stage.
+  apiBase: "" // No backend is connected; booking and food orders use WhatsApp.
 };
 let currentUser = null;
 let foodCart = [];
@@ -73,7 +73,7 @@ let language = localStorage.getItem("eliab_language") || "en";
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 $("hotelAddress").textContent = HOTEL.address;
-$("hotelPhoneDisplay").textContent = HOTEL.whatsapp;
+$("hotelPhoneDisplay").textContent = "+251 927 487 505";
 $("hotelEmailDisplay").textContent = HOTEL.email;
 $("language").value = language;
 applyLanguage(language);
@@ -86,7 +86,7 @@ function showProfileTab(tab){const profile=tab==="profile";$("profileForm").clas
 function openProfile(){if(!currentUser){openAuth();return} $("profileName").value=currentUser.name||"";$("profileEmail").value=currentUser.email||"";$("profilePhone").value=currentUser.phone||"";showProfileTab("profile");$("profileModal").classList.add("show")}
 function setUser(user){currentUser=user;$("guestActions").classList.toggle("hidden",!!user);$("userActions").classList.toggle("hidden",!user);$("navUser").textContent=user?user.name:"";if(user){$("guestName").value=user.name||"";$("guestPhone").value=user.phone||"";$("guestEmail").value=user.email||""}}
 function logout(){currentUser=null;setUser(null);toast("You have logged out.")}
-async function authRequest(path,data){if(!HOTEL.apiBase){throw new Error("Cloudflare authentication is not connected yet. We will connect login, registration and password changes after the HTML upload.")}const response=await fetch(HOTEL.apiBase+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.message||"Request failed");return result}
+async function authRequest(path,data){if(!HOTEL.apiBase){throw new Error("Guest login is not active yet. Please submit your booking or food order through WhatsApp.")}const response=await fetch(HOTEL.apiBase+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.message||"Request failed");return result}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();try{const result=await authRequest("/auth/login",{email:$("loginEmail").value.trim(),password:$("loginPassword").value});setUser(result.user);closeModal("authModal");toast("Login successful")}catch(err){toast(err.message)}});
 $("signupForm").addEventListener("submit",async e=>{e.preventDefault();try{const result=await authRequest("/auth/register",{name:$("signupName").value.trim(),email:$("signupEmail").value.trim(),password:$("signupPassword").value,phone:$("signupPhone").value.trim()});setUser(result.user);closeModal("authModal");toast("Account created")}catch(err){toast(err.message)}});
 $("profileForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){toast("Please log in first.");return}try{const result=await authRequest("/auth/profile",{name:$("profileName").value.trim(),email:$("profileEmail").value.trim(),phone:$("profilePhone").value.trim()});setUser(result.user);closeModal("profileModal");toast("Profile updated")}catch(err){toast(err.message)}});
@@ -95,7 +95,7 @@ function applyLanguage(lang){document.documentElement.lang=lang;document.querySe
 $("language").addEventListener("change",e=>{language=e.target.value;applyLanguage(language)});
 function chooseRoom(type){$("roomType").value=type;$("booking").scrollIntoView({behavior:"smooth"})}
 function getWhatsApp(){return HOTEL.whatsapp.replace(/\D/g,"")}
-function sendWhatsApp(message){const number=getWhatsApp();if(!number||number.includes("XXXXXXXX")||number.length<10){toast("Please add the hotel's real WhatsApp number in the HOTEL settings in this HTML.");return}window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank")}
+function sendWhatsApp(message){const number=getWhatsApp();if(!number||number.includes("XXXXXXXX")||number.length<10){toast("The hotel WhatsApp number is not configured.");return}window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank")}
 $("bookingForm").addEventListener("submit",e=>{e.preventDefault();const checkin=$("checkin").value,checkout=$("checkout").value;if(checkout<=checkin){toast("Check-out must be after check-in.");return}const msg=`ELIAB HOTEL — ROOM RESERVATION REQUEST\nName: ${$("guestName").value}\nPhone: ${$("guestPhone").value}\nEmail: ${$("guestEmail").value}\nRoom: ${$("roomType").value}\nRooms: ${$("roomCount").value}\nGuests: ${$("guests").value}\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nAdditional requests: ${$("bookingNote").value}\nPayment: At hotel on arrival. Please confirm availability.`;sendWhatsApp(msg)});
 function addFood(name){foodCart.push(name);renderCart();toast(name+" added to order")}
 function renderCart(){$("cartArea").classList.toggle("hidden",foodCart.length===0);$("cartItems").innerHTML=foodCart.map((x,i)=>`<div class="cartline"><span>${escapeHtml(x)}</span><button class="ghost small" onclick="removeFood(${i})">Remove</button></div>`).join("")}
