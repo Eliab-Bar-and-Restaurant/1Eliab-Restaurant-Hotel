@@ -1,9 +1,8 @@
-
 {
   "id": "./",
-  "name": "Eliab Restaurant Hotel",
-  "short_name": "Eliab Hotel",
-  "description": "Eliab Restaurant Hotel",
+  "name": "Eliab Bar & Restaurant",
+  "short_name": "Eliab Bar",
+  "description": "Eliab Bar & Restaurant",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -25,4 +24,3 @@
     }
   ]
 }
-
