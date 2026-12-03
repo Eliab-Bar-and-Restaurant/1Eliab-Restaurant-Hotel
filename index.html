@@ -41,6 +41,9 @@
 .theme-toggle{white-space:nowrap;min-width:42px}
 @media(max-width:760px){.navactions{flex-wrap:wrap;justify-content:flex-end}.theme-toggle{padding:8px 10px}}
 
+
+/* Room number selection */
+#chooseRoomBtn{white-space:nowrap;padding:12px 18px}#roomNumber{width:100%}#roomSelectionStatus{display:block;margin-top:7px;line-height:1.5}.room-selected{color:#15965b;font-weight:700}.room-locked{color:#c0392b;font-weight:700}
 </style>
 </head>
 <body>
@@ -61,7 +64,8 @@
 </div></div></section>
 <section class="section alt" id="booking"><div class="wrap"><div class="section-head"><div class="eyebrow">Reservation request</div><h2 data-en="Book your stay" data-am="ቆይታዎን ያስይዙ">Book your stay</h2><p data-en="Submit your details. Our team will contact you on WhatsApp to confirm availability and booking details." data-am="መረጃዎን ያስገቡ። የሆቴሉ ቡድን መገኘትንና የቦታ ማስያዣ ዝርዝሮችን ለማረጋገጥ በWhatsApp ያነጋግርዎታል።">Submit your details. Our team will contact you on WhatsApp to confirm availability and booking details.</p></div>
 <div class="bookingbox"><div class="notice" data-en="Payment is made at the hotel when the guest arrives. No advance payment is requested through this website. Reservation is not confirmed until the hotel team replies." data-am="ክፍያው እንግዳው ሆቴሉ ሲደርስ ይፈጸማል። በዚህ ድረ-ገጽ ቅድመ ክፍያ አይጠየቅም። የሆቴሉ ቡድን እስኪያረጋግጥ ድረስ ማስያዣው የተረጋገጠ አይደለም።">Payment is made at the hotel when the guest arrives. No advance payment is requested through this website. Reservation is not confirmed until the hotel team replies.</div>
-<form id="bookingForm" class="formgrid"><div class="field"><label for="roomNumber" data-en="Room number (1–410)" data-am="የክፍል ቁጥር (1–410)">Room number (1–410)</label><input id="roomNumber" type="number" min="1" max="410" step="1" inputmode="numeric" placeholder="e.g. 210" data-en-placeholder="Enter room number (1–410)" data-am-placeholder="የክፍል ቁጥር ያስገቡ (1–410)" required><small data-en="Enter the exact room number you want, for example 210." data-am="የሚፈልጉትን ትክክለኛ የክፍል ቁጥር ያስገቡ፤ ለምሳሌ 210።">Enter the exact room number you want, for example 210.</small></div><div class="field"><label for="roomType">Room category</label><select id="roomType" required><option value="">Select room</option><option>Single</option><option>Double</option><option>VIP</option></select></div><div class="field"><label for="roomCount">Number of rooms</label><input id="roomCount" type="number" min="1" max="20" value="1" required></div><div class="field"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div><div class="field"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div><div class="field"><label for="guests">Number of guests</label><input id="guests" type="number" min="1" value="1" required></div><div class="field"><label for="guestName">Full name</label><input id="guestName" autocomplete="name" required></div><div class="field"><label for="guestPhone">Phone / WhatsApp</label><input id="guestPhone" type="tel" required></div><div class="field"><label for="guestEmail">Email (optional)</label><input id="guestEmail" type="email"></div><div class="field full"><label for="bookingNote">Additional requests</label><textarea id="bookingNote" placeholder="Your requests..."></textarea></div><div class="field full"><button type="submit" data-en="Send reservation request on WhatsApp" data-am="የማስያዣ ጥያቄውን በWhatsApp ላክ">Send reservation request on WhatsApp</button></div></form></div></div></section>
+<form id="bookingForm" class="formgrid"><div class="field"><label for="roomType">Room category</label><select id="roomType" required><option value="">Select room</option><option>Single</option><option>Double</option><option>VIP</option></select></div>
+<div class="field"><label for="roomNumber" data-en="Room number (e.g. 210)" data-am="የክፍል ቁጥር (ለምሳሌ 210)">Room number (e.g. 210)</label><div style="display:flex;gap:8px;align-items:center"><input id="roomNumber" type="number" min="1" step="1" inputmode="numeric" placeholder="210" required style="flex:1;min-width:0"><button type="button" id="chooseRoomBtn" class="secondary" data-en="Select" data-am="ምረጥ">Select</button></div><small id="roomSelectionStatus" class="muted" aria-live="polite" data-en="Enter the exact room number and tap Select." data-am="ትክክለኛውን የክፍል ቁጥር አስገብተው ምረጥ ይጫኑ።">Enter the exact room number and tap Select.</small></div><div class="field"><label for="roomCount">Number of rooms</label><input id="roomCount" type="number" min="1" max="20" value="1" required></div><div class="field"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div><div class="field"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div><div class="field"><label for="guests">Number of guests</label><input id="guests" type="number" min="1" value="1" required></div><div class="field"><label for="guestName">Full name</label><input id="guestName" autocomplete="name" required></div><div class="field"><label for="guestPhone">Phone / WhatsApp</label><input id="guestPhone" type="tel" required></div><div class="field"><label for="guestEmail">Email (optional)</label><input id="guestEmail" type="email"></div><div class="field full"><label for="bookingNote">Additional requests</label><textarea id="bookingNote" placeholder="Your requests..."></textarea></div><div class="field full"><button type="submit" data-en="Send reservation request on WhatsApp" data-am="የማስያዣ ጥያቄውን በWhatsApp ላክ">Send reservation request on WhatsApp</button></div></form></div></div></section>
 <section class="section" id="restaurant"><div class="wrap"><div class="section-head"><div class="eyebrow">Freshly prepared</div><h2 data-en="Restaurant & Dining" data-am="ምግብና መጠጥ">Restaurant & Dining</h2><p data-en="Choose from Ethiopian favourites, international meals, snacks and drinks. Add your choices to the cart and send your order to us on WhatsApp." data-am="ከኢትዮጵያዊ ምግቦች፣ ከዓለም አቀፍ ምግቦች፣ ከቀላል ምግቦችና መጠጦች ይምረጡ። ወደ Cart ጨምረው ትዕዛዝዎን በWhatsApp ይላኩ።">Choose from Ethiopian favourites, international meals, snacks and drinks. Add your choices to the cart and send your order to us on WhatsApp.</p></div>
 <div class="bookingbox"><div class="menu-toolbar"><div class="menu-tabs" id="menuTabs"><button class="active" onclick="filterMenu('All',this)">All</button><button onclick="filterMenu('Ethiopian',this)">Ethiopian</button><button onclick="filterMenu('Breakfast',this)">Breakfast</button><button onclick="filterMenu('International',this)">International</button><button onclick="filterMenu('Fast Food',this)">Fast Food</button><button onclick="filterMenu('Drinks',this)">Drinks</button><button onclick="filterMenu('Juices',this)">Juices</button><button onclick="filterMenu('Alcohol',this)">Beer & Wine (18+)</button><button onclick="filterMenu('Spirits',this)">Spirits (18+)</button><button onclick="filterMenu('Starters',this)">Starters</button><button onclick="filterMenu('Soup',this)">Soup</button><button onclick="filterMenu('Salads',this)">Salads</button><button onclick="filterMenu('Chicken',this)">Chicken</button><button onclick="filterMenu('Meat',this)">Meat</button><button onclick="filterMenu('Fish',this)">Fish</button><button onclick="filterMenu('Pizza',this)">Pizza</button><button onclick="filterMenu('Burgers',this)">Burgers</button><button onclick="filterMenu('Pasta',this)">Pasta</button><button onclick="filterMenu('Sandwiches',this)">Sandwiches</button><button onclick="filterMenu('Desserts',this)">Desserts</button><button onclick="filterMenu('Coffee',this)">Coffee</button><button onclick="filterMenu('Tea',this)">Tea</button></div><button onclick="openFoodCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div>
 <div class="menu-grid" id="menuGrid"></div>
@@ -155,7 +159,7 @@ $("language").addEventListener("change",e=>{language=e.target.value;applyLanguag
 function chooseRoom(type){$("roomType").value=type;$("booking").scrollIntoView({behavior:"smooth"})}
 function getWhatsApp(){return HOTEL.whatsapp.replace(/\D/g,"")}
 function sendWhatsApp(message){const number=getWhatsApp();if(!number||number.includes("XXXXXXXX")||number.length<10){toast("Please add the hotel's real WhatsApp number in the HOTEL settings in this HTML.");return}window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank")}
-$("bookingForm").addEventListener("submit",e=>{e.preventDefault();const checkin=$("checkin").value,checkout=$("checkout").value;const roomNumber=Number($("roomNumber").value);if(!Number.isInteger(roomNumber)||roomNumber<1||roomNumber>410){toast("Please enter a valid room number from 1 to 410.");$("roomNumber").focus();return}if(checkout<=checkin){toast("Check-out must be after check-in.");return}const msg=`ELIAB BAR & RESTAURANT — ROOM RESERVATION REQUEST\nRoom number: ${roomNumber}\nName: ${$("guestName").value}\nPhone: ${$("guestPhone").value}\nEmail: ${$("guestEmail").value}\nRoom: ${$("roomType").value}\nRooms: ${$("roomCount").value}\nGuests: ${$("guests").value}\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nAdditional requests: ${$("bookingNote").value}\nPayment: At hotel on arrival. Please confirm availability.`;sendWhatsApp(msg)});
+/* Legacy WhatsApp-only room handler removed: booking now uses Cloudflare API. */
 const restaurantMenu = [
 {id:1,name:'Injera with Tibs / እንጀራ በጥብስ',desc:'Ethiopian injera with sautéed meat',cat:'Ethiopian',img:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80'},
 {id:2,name:'Beyaynet / በያይነት',desc:'Assorted vegetarian Ethiopian stews',cat:'Ethiopian',img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=300&q=80'},
@@ -286,6 +290,100 @@ function clearCart(){foodCart=[];renderCart();toast('Cart cleared')}
 function openFoodCart(){$('cartArea').classList.remove('hidden');renderCart();$('cartArea').scrollIntoView({behavior:'smooth',block:'center'})}
 function closeFoodCart(){$('cartArea').classList.add('hidden')}
 $('foodOrderForm').addEventListener('submit',e=>{e.preventDefault();if(!foodCart.length){toast('Please add items to your cart first.');return}const hasAlcohol=foodCart.some(x=>restaurantMenu.find(m=>m.id===x.id)?.alcohol);if(hasAlcohol&&!$('ageConfirm').checked){toast('Please confirm that you are 18 or older to order alcoholic drinks.');return}const name=$('foodCustomerName').value.trim(),phone=$('foodCustomerPhone').value.trim(),type=$('foodOrderType').value,place=$('foodTableRoom').value.trim(),note=$('foodOrderNote').value.trim();const items=foodCart.map((x,i)=>`${i+1}. ${x.name} x ${x.qty}`).join('\n');const msg=`ELIAB RESTAURANT — FOOD & DRINK ORDER\n${hasAlcohol?'AGE CONFIRMATION: Customer confirms age 18+\n':''}Name: ${name}\nPhone: ${phone}\nOrder type: ${type}\nTable / Room: ${place||'Not specified'}\nItems:\n${items}\nAdditional request: ${note||'None'}\nPlease confirm availability and prices.`;sendWhatsApp(msg)});
+// Cloudflare-backed room availability and booking
+const API_BASE = 'https://eliab-restaurant-api.adonayyemane153.workers.dev';
+let selectedRoomAvailable = false;
+async function loadRoomAvailability(roomNumber) {
+  const status = $('roomSelectionStatus');
+  const checkin = $('checkin').value;
+  const checkout = $('checkout').value;
+  if (!checkin || !checkout || checkout <= checkin) {
+    selectedRoomAvailable = false;
+    status.textContent = language === 'am' ? 'መጀመሪያ የመግቢያና መውጫ ቀን ይምረጡ።' : 'Select check-in and check-out dates first.';
+    status.className = 'room-locked';
+    return false;
+  }
+  if (!/^\d+$/.test(String(roomNumber)) || Number(roomNumber) < 1 || Number(roomNumber) > 410) {
+    selectedRoomAvailable = false;
+    status.textContent = language === 'am' ? 'ከ1 እስከ 410 ያለ የክፍል ቁጥር ያስገቡ።' : 'Enter a room number from 1 to 410.';
+    status.className = 'room-locked';
+    return false;
+  }
+  status.textContent = language === 'am' ? 'ተገኝነት በመፈተሽ ላይ...' : 'Checking availability...';
+  try {
+    const response = await fetch(`${API_BASE}/api/rooms?checkin=${encodeURIComponent(checkin)}&checkout=${encodeURIComponent(checkout)}`);
+    if (!response.ok) throw new Error('Availability check failed');
+    const data = await response.json();
+    const room = (data.rooms || []).find(item => Number(item.room_number) === Number(roomNumber));
+    selectedRoomAvailable = !!room && room.status === 'available';
+    if (!selectedRoomAvailable) {
+      status.textContent = language === 'am' ? `🔒 ክፍል ${roomNumber} በእነዚህ ቀናት ተይዟል።` : `🔒 Room ${roomNumber} is booked for these dates.`;
+      status.className = 'room-locked';
+      return false;
+    }
+    status.textContent = language === 'am' ? `✓ ክፍል ${roomNumber} ክፍት ነው።` : `✓ Room ${roomNumber} is available.`;
+    status.className = 'room-selected';
+    return true;
+  } catch (error) {
+    selectedRoomAvailable = false;
+    status.textContent = language === 'am' ? 'የክፍል መረጃ ማግኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።' : 'Could not check rooms. Please try again.';
+    status.className = 'room-locked';
+    return false;
+  }
+}
+async function selectRoomNumber() {
+  return loadRoomAvailability($('roomNumber').value.trim());
+}
+$('chooseRoomBtn').addEventListener('click', selectRoomNumber);
+$('roomNumber').addEventListener('change', selectRoomNumber);
+$('checkin').addEventListener('change', () => { selectedRoomAvailable = false; });
+$('checkout').addEventListener('change', () => { selectedRoomAvailable = false; });
+$('bookingForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const room = Number($('roomNumber').value);
+  const category = $('roomType').value;
+  const checkin = $('checkin').value;
+  const checkout = $('checkout').value;
+  const guests = $('guests').value;
+  const name = $('guestName').value.trim();
+  const phone = $('guestPhone').value.trim();
+  const email = $('guestEmail').value.trim();
+  const note = $('bookingNote').value.trim();
+  if (!checkin || !checkout || checkout <= checkin) {
+    toast(language === 'am' ? 'የመውጫ ቀን ከመግቢያ ቀን በኋላ ይምረጡ።' : 'Check-out must be after check-in.');
+    return;
+  }
+  if (!(await loadRoomAvailability(room))) return;
+  const submitButton = $('bookingForm').querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+  try {
+    const response = await fetch(`${API_BASE}/api/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        room_number: room,
+        guest_name: name,
+        guest_phone: phone,
+        checkin,
+        checkout
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      toast(language === 'am' ? 'ይህ ክፍል አሁን አይገኝም። ሌላ ይምረጡ።' : (result.error || 'Room is no longer available.'));
+      await loadRoomAvailability(room);
+      return;
+    }
+    const msg = `ELIAB BAR & RESTAURANT — ROOM RESERVATION REQUEST\nBooking ID: ${result.booking_id}\nStatus: PENDING — awaiting staff confirmation\nRoom number: ${room}\nRoom category: ${category}\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nGuests: ${guests}\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nAdditional requests: ${note || 'None'}\nPlease confirm this booking.`;
+    sendWhatsApp(msg);
+    toast(language === 'am' ? `የክፍል ${room} ጥያቄ ተመዝግቧል። ማረጋገጫ ይጠብቁ።` : `Room ${room} request saved. Await confirmation.`);
+    selectedRoomAvailable = false;
+  } catch (error) {
+    toast(language === 'am' ? 'ማስያዣውን ማስቀመጥ አልተቻለም።' : 'Could not save booking. Please try again.');
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+});
 renderMenu();
 renderCart();
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
