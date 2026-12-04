@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Eliab Admin</title>
+<style>
+:root{--bg:#16120e;--card:#211a14;--line:#3a2e22;--gold:#e0a54a;--ink:#f6ede0;--mute:#b5a692;--ok:#3fae6a;--red:#d4452b}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,'Noto Sans Ethiopic',sans-serif;padding:16px 16px 40px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:20px;color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:inherit;outline:0}
+input:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--gold);color:#1a120a;text-decoration:none;display:inline-block}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}.btn.no{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:10px 0 4px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.tab.on{background:var(--gold);color:#1a120a;border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;background:#444}
+.pill.pending{background:#b9822a;color:#fff}.pill.confirmed{background:var(--ok);color:#fff}.pill.cancelled{background:#6b625a;color:#fff}
+.big{font-size:22px;font-weight:700}
+.mute{color:var(--mute);font-size:13px}
+.err{color:#ff8a78;margin-top:10px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--gold)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
 
+<div id="login" class="panel" style="margin-top:12vh">
+  <h1>🔐 Eliab Admin</h1>
+  <p class="mute" style="margin:8px 0 14px">የይለፍ ቃል ያስገቡ / Enter admin password</p>
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="row"><button class="btn" id="go" style="width:100%">ግባ / Login</button></div>
+  <div id="lerr" class="err"></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="top"><h1>🏨 ክፍል ማስያዣዎች</h1><div class="row" style="margin:0"><button class="btn g" id="refresh">↻</button><button class="btn g" id="out">Logout</button></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <div id="aerr" class="err"></div>
+</div>
+
+</div>
+<script>
+const API='https://eliab-restaurant-api.adonayyemane153.workers.dev';
+let pw='', all=[], filter='pending';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saved(){try{return sessionStorage.getItem('eliab_admin')||''}catch(e){return ''}}
+function save(v){try{v?sessionStorage.setItem('eliab_admin',v):sessionStorage.removeItem('eliab_admin')}catch(e){}}
+async function api(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Authorization':'Bearer '+pw,'Content-Type':'application/json'}});
+  let d={};try{d=await r.json()}catch(e){}
+  if(r.status===401)throw Object.assign(new Error('የይለፍ ቃል ትክክል አይደለም / Wrong password'),{auth:true});
+  if(!r.ok)throw new Error(d.message||('Error '+r.status));
+  return d;
+}
+async function load(){
+  $('aerr').textContent='';
+  try{const d=await api('/api/admin/bookings');all=d.bookings||[];show()}
+  catch(e){if(e.auth){logout();$('lerr').textContent=e.message}else $('aerr').textContent='⚠ '+e.message}
+}
+function show(){
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  const c=s=>all.filter(b=>b.status===s).length;
+  $('stats').innerHTML=`<div><b>${c('pending')}</b><span class="mute">ይጠብቃል</span></div><div><b>${c('confirmed')}</b><span class="mute">ጸድቋል</span></div><div><b>${c('cancelled')}</b><span class="mute">ተሰርዟል</span></div>`;
+  const T=[['pending','⏳ ይጠብቃል'],['confirmed','✅ ጸድቋል'],['cancelled','❌ ተሰርዟል'],['all','ሁሉም']];
+  $('tabs').innerHTML=T.map(([k,l])=>`<button class="tab ${k===filter?'on':''}" data-f="${k}">${l}</button>`).join('');
+  $('tabs').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;show()});
+  const rows=all.filter(b=>filter==='all'||b.status===filter);
+  $('list').innerHTML=rows.map(b=>{
+    const ph=String(b.guest_phone||'').replace(/\D/g,'');
+    const wa=ph?('251'+ph.slice(-9)):'';
+    return `<div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="big">ክፍል ${esc(b.room_number)}</span><span class="pill ${esc(b.status)}">${esc(b.status)}</span></div>
+      <div style="margin-top:6px"><b>${esc(b.guest_name)}</b></div>
+      <div class="mute">📅 ${esc(b.checkin)} → ${esc(b.checkout)}</div>
+      <div class="mute">📞 ${esc(b.guest_phone)}</div>
+      <div class="mute" style="font-size:11px">${esc(b.created_at||'')}</div>
+      <div class="row">
+        ${b.status!=='confirmed'?`<button class="btn ok" data-a="approve" data-id="${esc(b.id)}">✓ አጽድቅ</button>`:''}
+        ${b.status!=='cancelled'?`<button class="btn no" data-a="cancel" data-id="${esc(b.id)}">✕ ሰርዝ</button>`:''}
+        ${ph?`<a class="btn g" href="tel:${esc(b.guest_phone)}">📞 ደውል</a><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:''}
+      </div></div>`}).join('')||'<div class="panel mute" style="text-align:center">ምንም የለም / Nothing here</div>';
+  $('list').querySelectorAll('[data-a]').forEach(btn=>btn.onclick=async()=>{
+    if(btn.dataset.a==='cancel'&&btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='እርግጠኛ ነህ? ንካ';return}
+    btn.disabled=true;
+    try{await api('/api/admin/bookings/'+encodeURIComponent(btn.dataset.id)+'/'+btn.dataset.a,{method:'POST'});await load()}
+    catch(e){$('aerr').textContent='⚠ '+e.message;btn.disabled=false}
+  });
+}
+function logout(){pw='';save('');$('app').classList.add('hide');$('login').classList.remove('hide');$('pw').value=''}
+$('go').onclick=async()=>{pw=$('pw').value;$('lerr').textContent='';if(!pw)return;$('go').disabled=true;
+  try{const d=await api('/api/admin/bookings');save(pw);all=d.bookings||[];show()}
+  catch(e){$('lerr').textContent=e.message;pw=''}finally{$('go').disabled=false}};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('out').onclick=logout;$('refresh').onclick=load;
+pw=saved();if(pw)load();
+</script>
+</body>
+</html>
